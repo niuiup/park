@@ -339,9 +339,27 @@ export interface SavedView {
   seeThroughWalls?: boolean;
 }
 
+export type SitePlanObjectKind = 'tree' | 'conifer' | 'shrub' | 'bench' | 'patio';
+
+export interface SitePlanItem {
+  id: string;
+  kind: SitePlanObjectKind;
+  position: Point;
+  rotation: number;
+}
+
+/** Optional web-only landscape plan; dimensions and placements are in centimetres. */
+export interface SitePlan {
+  width: number;
+  depth: number;
+  items: SitePlanItem[];
+}
+
 export interface Project {
   /** Web editor only; see SavedView. Absent = none. Not part of the interchange format or the native plan.json. */
   savedViews?: SavedView[];
+  /** Web-only, optional landscape sketch. Kept in project JSON and package web.json, not native or interchange output. */
+  sitePlan?: SitePlan;
   /** Web editor only; see NorthSetting. Not part of the interchange format or the native plan.json. */
   north?: NorthSetting;
   customModels?: CustomModelDef[];

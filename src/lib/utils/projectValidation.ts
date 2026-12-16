@@ -10,6 +10,7 @@ import { MAX_SAVED_VIEWS, MAX_VIEW_COORDINATE, MAX_VIEW_FOV, MIN_VIEW_FOV, clean
 /** More buildings than any plot holds; a longer list is a damaged file. */
 export const MAX_BUILDINGS = 500;
 import { MAX_WINDERS, MIN_WINDERS } from './stairWinder';
+import { validateSitePlan } from './sitePlanner';
 
 /** Read untrusted native files without mutating their input or the active editor. */
 export function readProject(value: unknown): Project {
@@ -87,6 +88,7 @@ export function readProject(value: unknown): Project {
     booleans(north, ['showArrow'], 'north');
     if (north.position !== undefined) point(north.position, 'north.position');
   }
+  if (project!.sitePlan !== undefined) validateSitePlan(project!.sitePlan, fail);
   const floors = list(project!, 'floors', 'document', false);
   if (floors.length === 0) fail('floors', 'must contain at least one floor');
   const floorIds = new Set<string>();

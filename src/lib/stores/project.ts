@@ -8,7 +8,7 @@ import { settleStacks } from '$lib/utils/furnitureStacking';
 import { writable, derived, get, type Writable } from 'svelte/store';
 import { embedUi } from '$lib/embed/session';
 import { armingStore } from '$lib/utils/armingStore';
-import type { Project, Floor, Wall, Door, Window as Win, FurnitureItem, Point, Stair, Column, BackgroundImage, ElementGroup, EntourageItem, InterchangeState, NorthSetting, SavedView } from '$lib/models/types';
+import type { Project, Floor, Wall, Door, Window as Win, FurnitureItem, Point, Stair, Column, BackgroundImage, ElementGroup, EntourageItem, InterchangeState, NorthSetting, SavedView, SitePlan } from '$lib/models/types';
 import { pruneSavedViews } from '$lib/utils/savedViews';
 import { normalizeNorthAngle } from '$lib/utils/northArrow';
 import { planWallResize, finitePoint, validPositiveDimension, validOpeningPosition, type WallEndpoint } from '$lib/utils/wallEditing';
@@ -19,6 +19,7 @@ import { getWallStartHeight, getWallEndHeight, getWallHeightAt, validWallHeight 
 import type { DetailTarget, ItemDetails } from '$lib/models/types';
 import { detailItem, itemDetails, validateItemDetails } from '$lib/utils/itemDetails';
 import { readProject } from '$lib/utils/projectValidation';
+import { validateSitePlan } from '$lib/utils/sitePlanner';
 import { mergeRoomPlanFloors, selectableContentIds, type AddedContent } from '$lib/utils/roomplanMerge';
 import { movePlanSelection } from '$lib/utils/moveToFloor';
 import { doorJoin } from '$lib/utils/scanAlignment';
@@ -1299,6 +1300,20 @@ export function updateProjectDescription(description: string) {
   if (!p || (p.description ?? '') === description) return;
   snapshot('Changed project description', 'project-description');
   p.description = description;
+  p.updatedAt = new Date();
+  currentProject.set({ ...p });
+}
+
+/** Save a site-plan edit as one ordinary project Undo step. */
+export function updateSitePlan(sitePlan: SitePlan) {
+  if (refusedInLook()) return;
+  const p = get(currentProject);
+  if (!p) return;
+  validateSitePlan(sitePlan);
+  const before = JSON.stringify(p);
+  p.sitePlan = structuredClone(sitePlan);
+  if (JSON.stringify(p) === before) return;
+  snapshot('Updated site plan', undefined, before);
   p.updatedAt = new Date();
   currentProject.set({ ...p });
 }

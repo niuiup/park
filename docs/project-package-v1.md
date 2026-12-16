@@ -235,6 +235,19 @@ ignores it. Absent or empty = no saved views. Each entry:
 | `otherFloors` | `"translucent"` or `"solid"`, optional | How the other floors are drawn while stacked. Absent = translucent. Written only with `allFloors`. |
 | `seeThroughWalls` | boolean, optional | `true` = walls are drawn see-through. Absent = solid. |
 
+### Web project `sitePlan`
+
+Web project `sitePlan` is an optional rectangular landscape sketch. It stays in `web.json`
+and survives package returns; native `plan.json`, handoff and sibling interchange do not carry
+it. The first editor slice draws the plot in 2D and places trees, conifers, shrubs, benches and
+patios; it does not overlay or edit buildings, fences or paths, and its collision checks cover
+only the landscape sketch objects. Width and depth are 100–100,000 cm. Each
+item has a unique nonempty `id`, a catalog `kind` with a fixed footprint, a center `position`
+in plot-centred centimetres, and a `rotation` in clockwise degrees. Up to 500 objects are retained. The reader rejects
+unknown kinds, non-finite or out-of-range values, objects outside the rectangle and overlapping
+rotated footprints. An absent field opens as a temporary empty 2,000 × 1,500 cm plot and is
+written only after an edit.
+
 Reading is lenient where a file is merely unusual, and the editor then writes the file back
 as it read it:
 

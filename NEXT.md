@@ -4,7 +4,22 @@ The user-facing goal status is maintained in [STATUS.md](STATUS.md). Update it
 when implementation, validation, blockers or next priorities change; keep this
 file as the detailed backlog and evidence history.
 
+## Site planner: first web slice — December 16
+
+The Build panel now has a localized 2D landscape planner backed by an optional
+`sitePlan` project field. It supports a rectangular plot, trees, conifers,
+shrubs, benches and patios; placement/movement, rotation and dimension changes
+are one normal project Undo step apiece. Validation bounds imported geometry,
+and oriented footprints must fit the plot without intersecting each other.
+See [capabilities](FEATURES.md#web-editor) and
+[format](docs/project-package-v1.md#web-project-siteplan).
+
+Still open: polygon boundaries, house/outbuilding placement, fences, paths,
+3D vegetation/structures and interchange with OpenLandscape3D. Existing
+`site.boundary` data remains untouched.
+
 ## Embed mode: the `x-` extension point, questions answered (#175) — December 12
+
 
 The first host asked for a documented place for its own fields and message kinds. Accepted:
 

@@ -7,6 +7,20 @@ and CI and the App Hosting rollouts for the merges of #115 and #119. Earlier,
 on October 16: full three-engine browser CI on PRs #107–#112; production
 rollout, CORS preflight and the Storage rules cutover checked; see below.
 
+## Local worktree — December 16 (not merged or deployed)
+
+Added the first 2D site-planning slice to this worktree. It stores a validated,
+optional landscape plan in the existing web project JSON/package path and uses
+the editor's Undo/Redo history. The feature reference and package/handoff format
+notes describe its limits.
+
+Validation: 27 focused unit tests passed in two files; lint exited successfully
+with warnings. `svelte-check` reported zero errors and two accessibility warnings
+on the original map click target; the target was then made keyboard-accessible,
+but checks were not rerun after the user requested removal of the temporary
+Node.js runtime. Production build and the Playwright spec have not run. `git diff
+--check` passes. This is not production or device qualification.
+
 ## Current delivery — November 29
 
 Built and merged into one branch: the dark plan canvas and Properties tab (#164),
