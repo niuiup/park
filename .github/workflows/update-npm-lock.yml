@@ -27,3 +27,12 @@ jobs:
             git commit -m "Update lockfile for Vercel adapter" -m "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+      - run: npm ci
+        env:
+          NODE_ENV: production
+          NPM_CONFIG_INCLUDE: dev
+      - run: npm run build
+        env:
+          NODE_ENV: production
+          NPM_CONFIG_INCLUDE: dev
+      - run: test -f .vercel/output/config.json
