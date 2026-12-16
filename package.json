@@ -14,6 +14,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
+		"build:vercel": "vite build --mode vercel",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo 'svelte-kit sync did not finish. Type checks and unit tests need it: run npx svelte-kit sync.'",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -32,6 +33,7 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
+		"@sveltejs/adapter-node": "^6.0.6",
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^3.4.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",

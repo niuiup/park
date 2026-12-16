@@ -1,4 +1,5 @@
-import adapter from '@sveltejs/adapter-vercel';
+import nodeAdapter from '@sveltejs/adapter-node';
+import vercelAdapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -13,7 +14,7 @@ if (basePath && !/^(\/[A-Za-z0-9._~-]+)+$/.test(basePath)) {
   throw new Error(`OPENPLAN3D_BASE_PATH must look like /plan (leading slash, no trailing slash); got "${basePath}".`);
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
 	build: { target: browserBaseline },
 	plugins: [
     {
@@ -27,6 +28,6 @@ export default defineConfig({
       },
     },
     renderLabAsset(), catalogAssets(), tailwindcss(),
-    sveltekit({ adapter: adapter(), alias: { $lib: 'src/lib' }, ...(basePath ? { paths: { base: basePath as `/${string}` } } : {}) }),
+    sveltekit({ adapter: mode === 'vercel' ? vercelAdapter() : nodeAdapter(), alias: { $lib: 'src/lib' }, ...(basePath ? { paths: { base: basePath as `/${string}` } } : {}) }),
   ]
-});
+}));
