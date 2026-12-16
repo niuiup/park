@@ -1732,6 +1732,7 @@ export const fr = {
   "undoAction.viewRename": "Vue renommée",
   "undoAction.viewUpdate": "Vue mise à jour",
   "undoAction.viewDelete": "Vue supprimée",
+  "undoAction.sitePlan": "Plan du terrain mis à jour",
   "north.heading": "Flèche du nord",
   "north.show": "Afficher la flèche du nord sur le plan",
   "north.angle": "Direction du nord (°)",

@@ -1732,6 +1732,7 @@ export const pt = {
   "undoAction.viewRename": "Vista renomeada",
   "undoAction.viewUpdate": "Vista atualizada",
   "undoAction.viewDelete": "Vista excluída",
+  "undoAction.sitePlan": "Plano do terreno atualizado",
   "north.heading": "Seta do norte",
   "north.show": "Mostrar a seta do norte na planta",
   "north.angle": "Direção do norte (°)",

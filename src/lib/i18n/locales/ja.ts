@@ -1732,6 +1732,7 @@ export const ja = {
   "undoAction.viewRename": "ビューの名前を変更",
   "undoAction.viewUpdate": "ビューを更新",
   "undoAction.viewDelete": "ビューを削除",
+  "undoAction.sitePlan": "敷地計画を更新",
   "north.heading": "方位記号",
   "north.show": "間取り図に方位記号を表示",
   "north.angle": "北の方角（°）",

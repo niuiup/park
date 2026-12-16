@@ -1732,6 +1732,7 @@ export const de = {
   "undoAction.viewRename": "Ansicht umbenannt",
   "undoAction.viewUpdate": "Ansicht aktualisiert",
   "undoAction.viewDelete": "Ansicht gelöscht",
+  "undoAction.sitePlan": "Grundstücksplan aktualisiert",
   "north.heading": "Nordpfeil",
   "north.show": "Nordpfeil im Grundriss anzeigen",
   "north.angle": "Nordrichtung (°)",

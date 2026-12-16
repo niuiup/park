@@ -1732,6 +1732,7 @@ export const en = {
   "undoAction.viewRename": "Renamed view",
   "undoAction.viewUpdate": "Updated view",
   "undoAction.viewDelete": "Deleted view",
+  "undoAction.sitePlan": "Updated site plan",
   "north.heading": "North arrow",
   "north.show": "Show north arrow on the plan",
   "north.angle": "North direction (°)",

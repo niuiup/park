@@ -1732,6 +1732,7 @@ export const ko = {
   "undoAction.viewRename": "보기 이름 변경",
   "undoAction.viewUpdate": "보기 업데이트",
   "undoAction.viewDelete": "보기 삭제",
+  "undoAction.sitePlan": "대지 계획 업데이트",
   "north.heading": "방위표",
   "north.show": "평면도에 방위표 표시",
   "north.angle": "북쪽 방향 (°)",

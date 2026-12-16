@@ -1732,6 +1732,7 @@ export const zh = {
   "undoAction.viewRename": "重命名视图",
   "undoAction.viewUpdate": "更新视图",
   "undoAction.viewDelete": "删除视图",
+  "undoAction.sitePlan": "已更新场地规划",
   "north.heading": "指北针",
   "north.show": "在平面图上显示指北针",
   "north.angle": "北向（°）",
