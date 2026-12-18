@@ -1,20 +1,20 @@
 # OpenPlan3D status
 
-Last verified: **October 20, 2026** (UTC): a production check of link sharing
-since the Storage cutover; the local unit suite, type check, sibling parity
-suites and three-engine import specs on `fix/handoff-zero-length-walls` (#120);
-and CI and the App Hosting rollouts for the merges of #115 and #119. Earlier,
-on October 16: full three-engine browser CI on PRs #107–#112; production
-rollout, CORS preflight and the Storage rules cutover checked; see below.
+Last verified: **December 18, 2026** (UTC): the Russian branch passed GitHub
+Actions checks, all unit tests and Node, Vercel and static Pages builds. Earlier
+production and CI checks on `main` are recorded below.
 
 ## Russian GitHub Pages edition — separate branch
 
-The `russian-github-pages` worktree branch adds a Russian-first static edition,
-Russian user instructions and a GitHub Pages deployment workflow without
-changing `main`. The local machine does not have Node.js; package-lock
-synchronization and validation are intended to run in GitHub Actions before
-the Pages workflow is enabled. Until those checks and the first deployment
-pass, the edition is not verified as deployed.
+The `russian-github-pages` branch is published in `niuiup/park`, with a
+Russian-first static edition, Russian user instructions and a GitHub Pages
+deployment workflow. GitHub Actions passed the catalog check, audit gate,
+lint, Svelte type check, unit suite, Node and Vercel builds, and static build
+with its fallback page ([run](https://github.com/niuiup/park/actions/runs/50253257927)).
+The lockfile is synchronized. No Node.js was installed locally. The actual
+Pages deployment is still pending; its workflow will enable Pages if GitHub
+permits it, otherwise the repository's Pages source must be set to GitHub
+Actions. `main` and `laanlabs/openPlan3D` were not changed.
 
 ## Local worktree — December 16 (not merged or deployed)
 

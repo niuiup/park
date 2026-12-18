@@ -9,10 +9,12 @@ file as the detailed backlog and evidence history.
 The `russian-github-pages` branch has a separate static build, GitHub Pages
 workflow, Russian first-visit language, translated UI/catalog and a Russian
 user README. This edition is intended to deploy from that branch without
-installing Node.js on the user's computer. Its first deployment still needs a
-successful GitHub Actions run and the repository's Pages source set to
-**GitHub Actions**. Static hosting does not provide server APIs or Firebase
-cloud storage; see [the deployment guide](docs/github-pages-ru.md).
+installing Node.js on the user's computer. The lockfile and static build are
+validated in GitHub Actions. The actual Pages deployment is pending; its
+workflow attempts to enable Pages, with a manual **GitHub Actions** source
+selection needed only if GitHub rejects that request. Static hosting does not
+provide server APIs or Firebase cloud storage; see
+[the deployment guide](docs/github-pages-ru.md).
 
 ## Site planner: first web slice — December 16
 
