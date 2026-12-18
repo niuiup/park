@@ -1,6 +1,7 @@
 /** Interface languages, in the order the picker lists them. Each is named in its own language. */
 export const languages = [
   { code: 'en', tag: 'en', name: 'English' },
+  { code: 'ru', tag: 'ru-RU', name: 'Русский' },
   { code: 'pt', tag: 'pt', name: 'Português' },
   { code: 'de', tag: 'de', name: 'Deutsch' },
   { code: 'fr', tag: 'fr', name: 'Français' },

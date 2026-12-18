@@ -10,6 +10,8 @@ Maintainers: see [NEXT.md](NEXT.md) for the current backlog, verified baseline,
 iPhone release gates and Firebase cost constraints. The [capability reference](FEATURES.md)
 links implementation scope to regression coverage and records known limits.
 
+Русская версия: [README.ru.md](README.ru.md).
+
 **User guide:** [docs/user-guide.md](docs/user-guide.md) walks through every menu,
 tool, export and import as the hosted editor shows them. **For AI agents:** the
 [plan-authoring skill](docs/skills/openplan3d-plan-authoring/SKILL.md) describes both

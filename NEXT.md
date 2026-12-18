@@ -4,6 +4,16 @@ The user-facing goal status is maintained in [STATUS.md](STATUS.md). Update it
 when implementation, validation, blockers or next priorities change; keep this
 file as the detailed backlog and evidence history.
 
+## Russian GitHub Pages edition — December 16
+
+The `russian-github-pages` branch has a separate static build, GitHub Pages
+workflow, Russian first-visit language, translated UI/catalog and a Russian
+user README. This edition is intended to deploy from that branch without
+installing Node.js on the user's computer. Its first deployment still needs a
+successful GitHub Actions run and the repository's Pages source set to
+**GitHub Actions**. Static hosting does not provide server APIs or Firebase
+cloud storage; see [the deployment guide](docs/github-pages-ru.md).
+
 ## Site planner: first web slice — December 16
 
 The Build panel now has a localized 2D landscape planner backed by an optional

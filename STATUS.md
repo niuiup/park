@@ -7,6 +7,15 @@ and CI and the App Hosting rollouts for the merges of #115 and #119. Earlier,
 on October 16: full three-engine browser CI on PRs #107–#112; production
 rollout, CORS preflight and the Storage rules cutover checked; see below.
 
+## Russian GitHub Pages edition — separate branch
+
+The `russian-github-pages` worktree branch adds a Russian-first static edition,
+Russian user instructions and a GitHub Pages deployment workflow without
+changing `main`. The local machine does not have Node.js; package-lock
+synchronization and validation are intended to run in GitHub Actions before
+the Pages workflow is enabled. Until those checks and the first deployment
+pass, the edition is not verified as deployed.
+
 ## Local worktree — December 16 (not merged or deployed)
 
 Added the first 2D site-planning slice to this worktree. It stores a validated,

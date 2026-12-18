@@ -1,4 +1,5 @@
 import nodeAdapter from '@sveltejs/adapter-node';
+import staticAdapter from '@sveltejs/adapter-static';
 import vercelAdapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -28,6 +29,14 @@ export default defineConfig(({ mode }) => ({
       },
     },
     renderLabAsset(), catalogAssets(), tailwindcss(),
-    sveltekit({ adapter: mode === 'vercel' ? vercelAdapter() : nodeAdapter(), alias: { $lib: 'src/lib' }, ...(basePath ? { paths: { base: basePath as `/${string}` } } : {}) }),
+    sveltekit({
+      adapter: mode === 'vercel'
+        ? vercelAdapter()
+        : mode === 'github-pages'
+          ? staticAdapter({ pages: 'build-pages', assets: 'build-pages', fallback: '404.html', strict: false })
+          : nodeAdapter(),
+      alias: { $lib: 'src/lib' },
+      ...(basePath ? { paths: { base: basePath as `/${string}` } } : {}),
+    }),
   ]
 }));

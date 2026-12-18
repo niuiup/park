@@ -14,6 +14,7 @@ export interface LanguagePack {
 // English ships with the app; each other language is a chunk of its own, fetched when first used.
 const loaders: Record<Exclude<Locale, 'en'>, () => Promise<LanguagePack>> = {
   pt: () => import('./packs/pt'),
+  ru: () => import('./packs/ru'),
   de: () => import('./packs/de'),
   fr: () => import('./packs/fr'),
   es: () => import('./packs/es'),
@@ -77,6 +78,7 @@ function startingLocale(): Locale {
   let saved: unknown;
   try { saved = localStorage.getItem('o3d_locale'); } catch { /* Storage can be disabled. */ }
   if (isLocale(saved)) return saved;
+  if (import.meta.env.MODE === 'github-pages') return 'ru';
   if (typeof navigator === 'undefined') return 'en';
   return matchLocale(navigator.languages?.length ? navigator.languages : [navigator.language]);
 }

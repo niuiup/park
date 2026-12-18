@@ -15,7 +15,10 @@ beforeEach(async () => {
   vi.stubGlobal('navigator', { languages: ['en-US'], language: 'en-US' });
   i18n = await import('../src/lib/i18n');
 });
-afterEach(() => { vi.doUnmock('../src/lib/i18n/packs/de'); });
+afterEach(() => {
+  vi.doUnmock('../src/lib/i18n/packs/de');
+  vi.unstubAllEnvs();
+});
 
 it('reads as English until a language is in memory, and stays synchronous', async () => {
   expect(i18n.loadedLocales()).toEqual(['en']);
@@ -82,6 +85,21 @@ it('lets a saved choice win over the browser, and ignores a saved value it does 
   storage('pt-BR');
   await i18n.initializeLocale();
   expect(get(i18n.locale)).toBe('de');
+});
+
+it('defaults GitHub Pages to Russian but keeps a saved language choice', async () => {
+  vi.stubEnv('MODE', 'github-pages');
+  storage(null);
+  vi.resetModules();
+  i18n = await import('../src/lib/i18n');
+  await i18n.initializeLocale();
+  expect(get(i18n.locale)).toBe('ru');
+
+  storage('fr');
+  vi.resetModules();
+  i18n = await import('../src/lib/i18n');
+  await i18n.initializeLocale();
+  expect(get(i18n.locale)).toBe('fr');
 });
 
 it('uses navigator.language when the list is missing, and English without a navigator', async () => {
