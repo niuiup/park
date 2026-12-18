@@ -977,7 +977,7 @@ export const ru: Record<keyof typeof en, string> = {
   "roomTypeLabel.bathroom": "Ванная",
   "roomTypeLabel.dining": "Столовая",
   "roomTypeLabel.office": "Офис",
-  "roomTypeLabel.hallway": "Прихожая",
+  "roomTypeLabel.hallway": "Коридор",
   "roomTypeLabel.closet": "Гардероб",
   "roomTypeLabel.laundry": "Прачечная",
   "roomTypeLabel.garage": "Гараж",

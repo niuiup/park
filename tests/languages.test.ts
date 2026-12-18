@@ -2,9 +2,9 @@ import { expect, it } from 'vitest';
 import { isLocale, languageTag, languages, locales, matchLocale, type Locale } from '../src/lib/i18n/languages';
 
 it('gives every language one valid BCP 47 tag, with the script or region the text is written for', () => {
-  expect(locales).toEqual(['en', 'pt', 'de', 'fr', 'es', 'ja', 'ko', 'zh']);
+  expect(locales).toEqual(['en', 'ru', 'pt', 'de', 'fr', 'es', 'ja', 'ko', 'zh']);
   expect(Object.fromEntries(locales.map(code => [code, languageTag(code)]))).toEqual({
-    en: 'en', pt: 'pt', de: 'de', fr: 'fr', es: 'es', ja: 'ja', ko: 'ko', zh: 'zh-Hans',
+    en: 'en', ru: 'ru-RU', pt: 'pt', de: 'de', fr: 'fr', es: 'es', ja: 'ja', ko: 'ko', zh: 'zh-Hans',
   });
   for (const { code, tag } of languages) {
     expect(Intl.getCanonicalLocales(tag)).toEqual([tag]);
@@ -37,7 +37,7 @@ it.each([
   expect(matchLocale(preferred)).toBe(expected);
 });
 
-it('recognises only the eight codes', () => {
+it('recognises only the nine codes', () => {
   expect(locales.every(isLocale)).toBe(true);
   for (const value of ['pt-BR', 'EN', '', null, undefined, 'constructor', 'toString']) expect(isLocale(value)).toBe(false);
 });

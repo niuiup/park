@@ -9,8 +9,11 @@ on:
       - package-lock.json
       - src/lib/i18n/**
       - src/lib/utils/floors.ts
+      - tests/default-names.test.ts
       - tests/default-floor-names.test.ts
+      - tests/languages.test.ts
       - tests/locale-*.test.ts
+      - tests/pdf-text.test.ts
 
 permissions:
   contents: write

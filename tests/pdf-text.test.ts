@@ -47,11 +47,11 @@ describe('which text the built-in PDF font can write', () => {
       expect(builtInFontCovers(translate(language, key, sample)), `${language} ${key}`).toBe(true);
     }
   });
-  it('knows that Japanese, Korean and Chinese labels need the image path', () => {
-    for (const language of ['ja', 'ko', 'zh'] as const) {
+  it('knows that Russian and East Asian labels need the image path', () => {
+    for (const language of ['ru', 'ja', 'ko', 'zh'] as const) {
       expect(printed.filter(key => !builtInFontCovers(translate(language, key, sample))).length, language).toBeGreaterThan(printed.length / 2);
     }
-    expect(locales).toHaveLength(8);
+    expect(locales).toHaveLength(9);
   });
 });
 
