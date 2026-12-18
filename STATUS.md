@@ -10,7 +10,7 @@ The `russian-github-pages` branch is published in `niuiup/park`, with a
 Russian-first static edition, Russian user instructions and a GitHub Pages
 deployment workflow. GitHub Actions passed the catalog check, audit gate,
 lint, Svelte type check, unit suite, Node and Vercel builds, and static build
-with its fallback page ([run](https://github.com/niuiup/park/actions/runs/50253257927)).
+with its fallback page ([run](https://github.com/niuiup/park/actions/runs/50254572433)).
 The lockfile is synchronized. No Node.js was installed locally. GitHub Pages is enabled for this public repository and the `github-pages`
 environment allows this feature branch alongside `main`. The live site
 responds with HTTP 200 and its app reports `lang="ru-RU"`; see
