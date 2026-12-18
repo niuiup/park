@@ -7,6 +7,10 @@ on:
       - .github/workflows/prepare-russian-pages.yml
       - package.json
       - package-lock.json
+      - src/lib/i18n/**
+      - src/lib/utils/floors.ts
+      - tests/default-floor-names.test.ts
+      - tests/locale-*.test.ts
 
 permissions:
   contents: write

@@ -11,6 +11,7 @@ afterEach(() => { void locale.set('en'); });
 // Levels 2, 1, 0, -1, -2 as each language names storeys. Japanese, Korean and Chinese count the ground floor as the first.
 const names: Record<Locale, string[]> = {
   en: ['Floor 2', 'Floor 1', 'Ground Floor', 'Basement', 'Basement 2'],
+  ru: ['3-й этаж', '2-й этаж', '1-й этаж', 'Подвал', 'Подвал 2'],
   pt: ['Pavimento 2', 'Pavimento 1', 'Térreo', 'Subsolo', 'Subsolo 2'],
   de: ['2. Obergeschoss', '1. Obergeschoss', 'Erdgeschoss', 'Untergeschoss', '2. Untergeschoss'],
   fr: ['Étage 2', 'Étage 1', 'Rez-de-chaussée', 'Sous-sol', 'Sous-sol 2'],
